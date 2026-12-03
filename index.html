@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Turbo Road — Arcade Car Racing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Top HUD -->
+    <header class="hud" aria-label="Game status">
+      <div class="hud-card">
+        <span class="hud-label">SCORE</span>
+        <span id="scoreValue" class="hud-value">0</span>
+      </div>
+      <div class="hud-card speed-card">
+        <span class="hud-label">SPEED</span>
+        <span id="speedValue" class="hud-value">120 <small>km/h</small></span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">BEST</span>
+        <span id="bestScoreValue" class="hud-value">0</span>
+      </div>
+      <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle Sound">
+        🔊
+      </button>
+    </header>
+
+    <!-- Game Stage -->
+    <main class="game-stage">
+      <canvas id="gameCanvas" aria-label="Turbo Road racing canvas"></canvas>
+
+      <!-- Start Screen Overlay -->
+      <section id="startScreen" class="overlay active" aria-label="Start screen">
+        <div class="overlay-card">
+          <div class="badge">HIGH-SPEED ARCADE</div>
+          <h1 class="game-title">TURBO<span>ROAD</span></h1>
+          <p class="subtitle">Weave through traffic, push the speedometer, and survive the highway.</p>
+
+          <div class="controls-hint">
+            <div class="hint-item">
+              <span class="key-cap">◀</span><span class="key-cap">▶</span>
+              <span>or</span>
+              <span class="key-cap">A</span><span class="key-cap">D</span>
+              <span class="hint-text">Steer</span>
+            </div>
+            <div class="hint-item mobile-hint">
+              <span class="hint-text">📱 Tap Left / Right buttons or swipe on mobile</span>
+            </div>
+          </div>
+
+          <button id="startBtn" class="primary-btn" type="button">
+            <span>START GAME</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="gameOverScreen" class="overlay" aria-label="Game over screen">
+        <div class="overlay-card game-over-card">
+          <div class="crash-badge">CRASHED!</div>
+          <h2 class="game-over-title">GAME OVER</h2>
+          <p id="newRecordBanner" class="new-record hidden">🏆 NEW HIGH SCORE!</p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">FINAL SCORE</span>
+              <span id="finalScoreValue" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">TOP SPEED</span>
+              <span id="topSpeedValue" class="stat-value">0 km/h</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">BEST SCORE</span>
+              <span id="finalBestValue" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <button id="restartBtn" class="primary-btn" type="button">
+            <span>RESTART GAME</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile / Touch Controls -->
+    <footer class="touch-controls" aria-label="Touch steering controls">
+      <button id="leftTouchBtn" class="touch-btn" type="button" aria-label="Steer Left">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>LEFT</span>
+      </button>
+      <button id="rightTouchBtn" class="touch-btn" type="button" aria-label="Steer Right">
+        <span>RIGHT</span>
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
